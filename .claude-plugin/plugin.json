@@ -1,0 +1,11 @@
+{
+  "name": "dbspace",
+  "version": "0.1.0",
+  "description": "DBSpace — managed PostgreSQL for AI coding agents (MCP + skills).",
+  "author": {
+    "name": "DBSpace"
+  },
+  "homepage": "https://dbspace.prpwebs.com/ai",
+  "skills": [".agents/skills/dbspace"],
+  "keywords": ["dbspace", "postgres", "mcp", "database"]
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dbspace": {
+      "command": "npx",
+      "args": ["-y", "@dbspacelibrary/mcp"],
+      "env": {
+        "DBSPACE_ACCESS_TOKEN": "dbs_live_YOUR_TOKEN",
+        "DBSPACE_API_URL": "https://dbspace.prpwebs.com"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "dbspace",
+  "displayName": "DBSpace",
+  "description": "The Database for AI Builders — MCP + skills for managed PostgreSQL on DBSpace.",
+  "version": "0.1.0",
+  "author": {
+    "name": "DBSpace",
+    "url": "https://dbspace.prpwebs.com"
+  },
+  "homepage": "https://github.com/kkduniya/dbspace-plugin",
+  "repository": "https://github.com/kkduniya/dbspace-plugin",
+  "keywords": [
+    "dbspace",
+    "postgresql",
+    "mcp",
+    "database",
+    "ai-builders"
+  ],
+  "skills": ["skills/dbspace/SKILL.md"],
+  "mcp": {
+    "example": "mcp/mcp.json.example",
+    "docs": "mcp/configuration.md"
+  }
+}
