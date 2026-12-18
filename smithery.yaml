@@ -1,0 +1,26 @@
+# Smithery configuration (https://smithery.ai)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - dbspaceAccessToken
+    properties:
+      dbspaceAccessToken:
+        type: string
+        title: DBSpace Org API Token
+        description: Organization API token (dbs_live_…) from https://dbspace.prpwebs.com → Org → Settings → API Tokens
+      dbspaceApiUrl:
+        type: string
+        title: DBSpace API URL
+        default: https://dbspace.prpwebs.com
+        description: Base URL of your DBSpace deployment
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@dbspacelibrary/mcp"],
+      env: {
+        DBSPACE_ACCESS_TOKEN: config.dbspaceAccessToken,
+        DBSPACE_API_URL: config.dbspaceApiUrl || "https://dbspace.prpwebs.com",
+      },
+    })

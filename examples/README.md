@@ -2,7 +2,7 @@
 
 Copy-paste starters live in the main platform repo:
 
-https://github.com/kkduniya/dbspace/tree/main/examples
+https://github.com/dbspaceorg-ops/dbspace/tree/main/examples
 
 | Starter | Stack |
 |---------|--------|

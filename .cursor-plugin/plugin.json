@@ -7,8 +7,8 @@
     "name": "DBSpace",
     "url": "https://dbspace.prpwebs.com"
   },
-  "homepage": "https://github.com/kkduniya/dbspace-plugin",
-  "repository": "https://github.com/kkduniya/dbspace-plugin",
+  "homepage": "https://github.com/dbspaceorg-ops/dbspace-plugin",
+  "repository": "https://github.com/dbspaceorg-ops/dbspace-plugin",
   "keywords": [
     "dbspace",
     "postgresql",

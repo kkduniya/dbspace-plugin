@@ -156,7 +156,20 @@ const { data, error } = await db.from('todos').select().limit(20);
 
 ---
 
-### 7. ChatGPT, Codex & Any Other AI Agent
+### 7. ChatGPT & Claude.ai Web Connectors (Remote Streamable HTTP MCP)
+
+ChatGPT Apps/Connectors and Claude.ai Web Connectors connect directly over HTTPS (no local `npx` needed):
+
+- **Remote MCP Server URL:** `https://dbspace.prpwebs.com/api/mcp`
+- **Auth Header:** `Authorization: Bearer dbs_live_YOUR_ORG_TOKEN` *(or `https://dbspace.prpwebs.com/api/mcp?token=dbs_live_YOUR_ORG_TOKEN` if custom headers are not available)*
+
+**Claude Code one-line Remote HTTP install:**
+```bash
+claude mcp add --transport http dbspace https://dbspace.prpwebs.com/api/mcp \
+  --header "Authorization: Bearer dbs_live_YOUR_ORG_TOKEN"
+```
+
+### 8. Codex & Any Other AI Agent
 
 - Copy [`AGENTS.md`](./AGENTS.md) into your repository root.
 - Or point your agent / Custom GPT at:
@@ -262,6 +275,8 @@ Full step-by-step migration guides + copy-paste AI prompts are live at **https:/
 ```text
 dbspace-plugin/
 ├── README.md                        # Complete setup & usage guide (this file)
+├── server.json                      # Official MCP Registry manifest (registry.modelcontextprotocol.io)
+├── smithery.yaml                    # Smithery one-click directory manifest (smithery.ai)
 ├── .cursorrules                     # Drop into any Cursor project root
 ├── CLAUDE.md                        # Drop into any Claude Code project root
 ├── AGENTS.md                        # Universal agent guide (Windsurf, Antigravity, Lovable, v0, Codex)

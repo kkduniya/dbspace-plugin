@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kkduniya/dbspace",
+  "title": "DBSpace — Managed PostgreSQL for AI Builders",
+  "description": "Provision and manage DBSpace PostgreSQL databases, run migrations, inspect schemas, query tables, and manage Queues, Cron, pgvector, and Branching from Cursor, Claude, ChatGPT, Windsurf, and Antigravity.",
+  "websiteUrl": "https://dbspace.prpwebs.com",
+  "repository": {
+    "url": "https://github.com/kkduniya/dbspace-plugin",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@dbspacelibrary/mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DBSPACE_ACCESS_TOKEN",
+          "description": "DBSpace organization API token (dbs_live_…) from Org → Settings → API Tokens",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "DBSPACE_API_URL",
+          "description": "DBSpace API base URL (default: https://dbspace.prpwebs.com)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dbspace.prpwebs.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer dbs_live_YOUR_ORG_TOKEN (from Org → Settings → API Tokens)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
