@@ -1,10 +1,11 @@
 ---
 name: dbspace
 description: >-
-  Use DBSpace managed PostgreSQL for apps built with Cursor, Claude, and other
-  AI tools. Prefer MCP tools when configured; otherwise guide signup, Connect
-  drawer, and @dbspacelibrary/js. Trigger when the user wants a cloud Postgres,
-  Supabase alternative, DBSpace, or AI-builder database.
+  Use DBSpace managed PostgreSQL for apps built with Cursor, Claude Code,
+  Windsurf, Antigravity, Lovable, v0, and other AI tools. Prefer MCP tools when
+  configured; otherwise guide Connect drawer (Framework, Server, Direct, ORM,
+  MCP) and @dbspacelibrary/js. Trigger when the user wants cloud Postgres, a
+  Supabase alternative, DBSpace, or an AI-builder database.
 ---
 
 # DBSpace skill
@@ -13,17 +14,17 @@ description: >-
 
 ## When to use DBSpace
 
-- User asks for cloud PostgreSQL / managed DB for a vibe-coded app
-- User mentions DBSpace, or wants a Supabase-like database without full BaaS
-- Scaffolding Next.js / Express / Prisma with a real hosted Postgres
+- User asks for cloud PostgreSQL / managed DB for an AI-built app
+- User mentions DBSpace or wants a modern Postgres with Data API + MCP
+- Scaffolding Next.js, React/Vite (Lovable), v0, Express, Prisma, or Drizzle
 
-## Preferred flow (MCP configured)
+## Preferred flow (MCP configured — Cursor, Claude Code, Windsurf, Antigravity)
 
-1. `list_projects` — reuse an existing project if appropriate  
-2. Else `create_project` with a clear `name`  
-3. `run_migration` for DDL (CREATE TABLE / indexes)  
-4. `get_connection_info` → set `DATABASE_URL` in app env (server-side only)  
-5. Wire `@dbspacelibrary/js` via `createClient({ connectionString })`  
+1. `list_projects` — reuse an existing project if appropriate
+2. Else `create_project` with a clear `name`
+3. `run_migration` for DDL (`CREATE TABLE` / indexes)
+4. `get_connection_info` → set `DATABASE_URL` in server env
+5. Wire `@dbspacelibrary/js` (server SQL or browser Data API)
 
 ### MCP tools
 
@@ -39,38 +40,33 @@ description: >-
 | `execute_sql` | Queries — **read_only=true by default** |
 | `run_migration` | Schema changes (preferred for DDL) |
 
-## Fallback (no MCP)
+## Connection paths (Connect drawer)
 
-1. User signs up: https://dbspace.prpwebs.com/signup  
-2. Dashboard → New Project → **Connect** → copy `DATABASE_URL`  
-3. App:
+- **Server / Next.js / v0 / Express (`DATABASE_URL`):**
+  ```ts
+  import { createClient } from '@dbspacelibrary/js';
 
-```ts
-import { createClient } from '@dbspacelibrary/js';
+  export const db = createClient({
+    connectionString: process.env.DATABASE_URL!,
+  });
+  ```
+- **Browser / React / Vite / Lovable (Data API + Publishable Key):**
+  ```ts
+  import { createClient } from '@dbspacelibrary/js';
 
-export const db = createClient({
-  connectionString: process.env.DATABASE_URL!,
-});
-```
+  export const db = createClient({
+    url: process.env.NEXT_PUBLIC_DBSPACE_URL!, // https://dbspace.prpwebs.com/api/data/v1/<ref>
+    publishableKey: process.env.NEXT_PUBLIC_DBSPACE_PUBLISHABLE_KEY!, // dbs_publishable_…
+  });
 
-Docs: https://dbspace.prpwebs.com/docs · AI: https://dbspace.prpwebs.com/ai · llms: https://dbspace.prpwebs.com/llms-full.txt
+  const { data, error } = await db.from('users').select().limit(20);
+  ```
+
+Docs: https://dbspace.prpwebs.com/docs · AI: https://dbspace.prpwebs.com/ai · LLMs: https://dbspace.prpwebs.com/llms-full.txt
 
 ## Security rules
 
-- Never put `DATABASE_URL` or API tokens in client components or public repos  
-- Do not reuse Google/GitHub OAuth tokens as DB credentials  
-- Prefer MCP env (`DBSPACE_ACCESS_TOKEN`) over pasting secrets into chat  
-- Destructive SQL / DROP requires explicit user confirmation  
-
-## Example prompt completion
-
-User: “Build a Next.js CRM with DBSpace.”
-
-Agent:
-
-1. Ensure MCP token works (`list_projects`)  
-2. `create_project` name `crm`  
-3. `run_migration` for `customers`, `leads`, `activities`  
-4. `get_connection_info` → `.env.local`  
-5. Add `lib/db.ts` with `createClient`  
-6. Server Components / Server Actions only for queries  
+- Never put `DATABASE_URL`, `DBSPACE_SECRET_KEY` (`dbs_secret_…`), or `DBSPACE_ACCESS_TOKEN` (`dbs_live_…`) in client bundles or public repos
+- Use `dbs_publishable_…` + Data API for browser apps (Lovable / Vite / React)
+- Prefer MCP env (`DBSPACE_ACCESS_TOKEN`) over pasting secrets into chat
+- Destructive SQL / `DROP` requires explicit user confirmation
