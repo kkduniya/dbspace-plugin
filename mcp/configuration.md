@@ -1,38 +1,49 @@
-# DBSpace MCP configuration
+# DBSpace MCP Configuration
 
-Package: `@dbspacelibrary/mcp` (platform monorepo: `packages/mcp`)  
-Auth: org API token `dbs_live_…` from Dashboard → Org → Settings → API tokens  
-API: `https://dbspace.prpwebs.com/api/v1/...`
+- **Package:** `@dbspacelibrary/mcp` (platform monorepo: `packages/mcp`)
+- **Auth:** Organization API token (`dbs_live_…`) from **Dashboard → Org → Settings → API Tokens**
+- **API Base:** `https://dbspace.prpwebs.com/api/v1/...`
 
-## Cursor / Claude Code
+## Client Config Paths
 
-Copy [`mcp.json.example`](./mcp.json.example) into:
+| Client | Config File / Command |
+|--------|-----------------------|
+| **Cursor** | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) |
+| **Claude Code** | `claude mcp add dbspace -e DBSPACE_ACCESS_TOKEN=dbs_live_... -e DBSPACE_API_URL=https://dbspace.prpwebs.com -- npx -y @dbspacelibrary/mcp` |
+| **Claude Desktop** | `claude_desktop_config.json` |
+| **Windsurf** | Windsurf MCP `mcp_config.json` |
+| **Antigravity** | Antigravity MCP `mcp_config.json` |
 
-- Cursor user: `~/.cursor/mcp.json`  
-- Cursor project: `.cursor/mcp.json`  
-- Or your client’s equivalent MCP settings UI  
+Copy [`mcp.json.example`](./mcp.json.example) into the config file for your client, replace `dbs_live_YOUR_TOKEN`, and restart the client.
 
-Restart the MCP client after saving.
-
-## Environment
+## Environment Variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `DBSPACE_ACCESS_TOKEN` | yes | Org Bearer token |
-| `DBSPACE_API_URL` | no | Default `https://dbspace.prpwebs.com` (use `http://localhost:3000` for local) |
+| `DBSPACE_ACCESS_TOKEN` | Yes | Organization API Bearer token (`dbs_live_…`) |
+| `DBSPACE_API_URL` | No | Defaults to `https://dbspace.prpwebs.com` (use `http://localhost:3000` for local dev) |
 
-## Tools
+## Local Monorepo Binary (Optional)
 
-See https://dbspace.prpwebs.com/docs#mcp
-
-- Read-only by default: `execute_sql` with `read_only=true`  
-- DDL: `run_migration`  
-
-## Local monorepo binary
+If running from a local clone of the platform repo instead of `npx`:
 
 ```bash
 cd /path/to/dbspace
 pnpm mcp:build
 ```
 
-Then point `command`/`args` at `packages/mcp/dist/index.js` as in the example file.
+Then set:
+```json
+{
+  "mcpServers": {
+    "dbspace": {
+      "command": "node",
+      "args": ["/ABS/PATH/to/dbspace/packages/mcp/dist/index.js"],
+      "env": {
+        "DBSPACE_ACCESS_TOKEN": "dbs_live_YOUR_TOKEN",
+        "DBSPACE_API_URL": "https://dbspace.prpwebs.com"
+      }
+    }
+  }
+}
+```
