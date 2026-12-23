@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kkduniya/dbspace",
   "title": "DBSpace — Managed PostgreSQL for AI Builders",
-  "description": "Provision and manage DBSpace PostgreSQL databases, run migrations, inspect schemas, query tables, and manage Queues, Cron, pgvector, and Branching from Cursor, Claude, ChatGPT, Windsurf, and Antigravity.",
+  "description": "Managed PostgreSQL for AI builders: SQL, migrations, Queues, Cron, pgvector, and Branching.",
   "websiteUrl": "https://dbspace.prpwebs.com",
   "repository": {
     "url": "https://github.com/kkduniya/dbspace-plugin",
