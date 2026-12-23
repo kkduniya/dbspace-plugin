@@ -1,0 +1,22 @@
+{
+  "name": "dbspace",
+  "owner": {
+    "name": "DBSpace",
+    "url": "https://dbspace.prpwebs.com"
+  },
+  "metadata": {
+    "description": "Official DBSpace plugin marketplace for Claude Code — managed PostgreSQL with Remote OAuth 2.1 MCP (22 tools) + skills.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "dbspace",
+      "source": "./",
+      "description": "Provision and manage DBSpace PostgreSQL databases, schemas, migrations, pgvector, queues, cron, and branches directly from Claude Code.",
+      "version": "0.2.0",
+      "category": "database",
+      "homepage": "https://dbspace.prpwebs.com/ai",
+      "keywords": ["dbspace", "postgres", "postgresql", "mcp", "database", "pgvector"]
+    }
+  ]
+}

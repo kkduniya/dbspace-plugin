@@ -1,11 +1,24 @@
 {
   "name": "dbspace",
-  "version": "0.1.0",
-  "description": "DBSpace — managed PostgreSQL for AI coding agents (MCP + skills).",
+  "version": "0.2.0",
+  "description": "DBSpace — managed PostgreSQL for AI coding agents (Remote OAuth 2.1 MCP + skills, 22 tools: SQL, migrations, pgvector, queues, cron, branching, and never-paused free tier).",
   "author": {
-    "name": "DBSpace"
+    "name": "DBSpace",
+    "url": "https://dbspace.prpwebs.com"
   },
   "homepage": "https://dbspace.prpwebs.com/ai",
-  "skills": [".agents/skills/dbspace"],
-  "keywords": ["dbspace", "postgres", "mcp", "database"]
+  "repository": "https://github.com/kkduniya/dbspace-plugin",
+  "license": "MIT",
+  "skills": ["./skills/dbspace"],
+  "mcpServers": "./.mcp.json",
+  "keywords": [
+    "dbspace",
+    "postgres",
+    "postgresql",
+    "database",
+    "mcp",
+    "pgvector",
+    "supabase-alternative",
+    "neon-alternative"
+  ]
 }

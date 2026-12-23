@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dbspace": {
+      "type": "http",
+      "url": "https://dbspace.prpwebs.com/api/mcp"
+    }
+  }
+}
